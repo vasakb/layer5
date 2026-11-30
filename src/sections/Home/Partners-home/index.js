@@ -17,7 +17,7 @@ const LazyPartnerImage = ({ partner }) => {
   return (
     <img
       className="partner-image"
-      id={partner.name}
+      data-partner={partner.name}
       loading="lazy"
       src={
         imageSrc ||
@@ -36,7 +36,10 @@ const Projects = () => {
   const sliderRef = useRef(null);
   const trackRef = useRef(null);
   const repeatCountRef = useRef(repeatCount);
-  repeatCountRef.current = repeatCount;
+
+  useEffect(() => {
+    repeatCountRef.current = repeatCount;
+  }, [repeatCount]);
 
   useEffect(() => {
     const motionQuery =
@@ -54,6 +57,10 @@ const Projects = () => {
         motionQuery?.matches
       ) {
         return;
+      }
+
+      if (slider.scrollLeft !== 0) {
+        slider.scrollLeft = 0;
       }
 
       const sliderWidth = slider.clientWidth;

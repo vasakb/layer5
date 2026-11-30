@@ -22,10 +22,10 @@ const PartnerItemWrapper = styled.section`
   }
   .partner-toggle-btn {
     background: transparent;
-    color: ${(props) => props.theme.grey737373ToGrey4C4A4A};
-    border: 1px solid ${(props) => props.theme.grey737373ToGrey4C4A4A};
+    color: ${(props) => props.theme.grey939393ToGrey4C4A4A};
+    border: 1px solid ${(props) => props.theme.grey939393ToGrey4C4A4A};
     border-radius: 4px;
-    padding: 0.2rem 0.65rem;
+    padding: 0.3rem 0.7rem;
     font-size: 0.75rem;
     line-height: 1.2;
     cursor: pointer;
@@ -34,12 +34,12 @@ const PartnerItemWrapper = styled.section`
       border-color 0.2s ease;
 
     &:hover {
-      color: ${(props) => props.theme.secondaryColor};
-      border-color: ${(props) => props.theme.secondaryColor};
+      color: ${(props) => props.theme.green009A89ToGreen00B39F};
+      border-color: ${(props) => props.theme.green009A89ToGreen00B39F};
     }
 
     &:focus-visible {
-      outline: 3px solid ${(props) => props.theme.secondaryColor};
+      outline: 3px solid ${(props) => props.theme.green009A89ToGreen00B39F};
       outline-offset: 2px;
     }
   }
@@ -49,9 +49,14 @@ const PartnerItemWrapper = styled.section`
     overflow: hidden;
 
     &.is-paused .partner-track,
-    &:hover .partner-track,
     .partner-track:active {
       animation-play-state: paused;
+    }
+
+    @media (hover: hover) {
+      &:hover .partner-track {
+        animation-play-state: paused;
+      }
     }
 
     &:has(:focus-visible) {
@@ -106,7 +111,7 @@ const PartnerItemWrapper = styled.section`
     align-items: center;
 
     &:focus-visible {
-      outline: 3px solid ${(props) => props.theme.secondaryColor};
+      outline: 3px solid ${(props) => props.theme.green009A89ToGreen00B39F};
       outline-offset: 2px;
       border-radius: 4px;
       img {
@@ -120,7 +125,7 @@ const PartnerItemWrapper = styled.section`
       }
     }
 
-    #VMware:hover {
+    [data-partner="VMware"]:hover {
       filter: brightness(10%);
     }
   }
